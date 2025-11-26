@@ -1,0 +1,364 @@
+{
+  "SchemaVersion": 2,
+  "CreatedAt": "2025-11-25T22:25:14.763292+01:00",
+  "ArtifactName": "ghcr.io/injectedfusion/nitro:chainguard-aarch64",
+  "ArtifactType": "container_image",
+  "Metadata": {
+    "Size": 40012288,
+    "OS": {
+      "Family": "wolfi",
+      "Name": "20230201"
+    },
+    "ImageID": "sha256:250cf4b2a5b458615272ac24b56a23483b7d18f82bbc129f823a2ca2a8aeb0a6",
+    "DiffIDs": [
+      "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+    ],
+    "RepoTags": [
+      "ghcr.io/injectedfusion/nitro:chainguard-aarch64",
+      "ghcr.io/injectedfusion/nitro:chainguard-arm64"
+    ],
+    "RepoDigests": [
+      "ghcr.io/injectedfusion/nitro@sha256:28826d97e132cef7c13ab08a506d9025237a132b420c4fd233c0318def8665e2"
+    ],
+    "ImageConfig": {
+      "architecture": "arm64",
+      "author": "github.com/chainguard-dev/apko",
+      "created": "2025-11-11T22:28:22Z",
+      "history": [
+        {
+          "created": "2025-11-11T22:28:22Z",
+          "created_by": "apko",
+          "comment": "Arbitrum Nitro Node (Chainguard) by Offchain Labs (Chainguard rebuild)"
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+        ]
+      },
+      "config": {
+        "Entrypoint": [
+          "/usr/local/bin/nitro"
+        ],
+        "Env": [
+          "HOME=/home/user",
+          "PATH=/usr/local/bin:/usr/bin:/bin",
+          "SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"
+        ],
+        "Labels": {
+          "org.opencontainers.image.created": "2025-11-11T22:28:22Z",
+          "org.opencontainers.image.description": "Arbitrum Nitro L2 node built with Chainguard secure toolchain - 0 CVEs",
+          "org.opencontainers.image.licenses": "Apache-2.0",
+          "org.opencontainers.image.source": "https://github.com/OffchainLabs/nitro",
+          "org.opencontainers.image.title": "Arbitrum Nitro Node (Chainguard)",
+          "org.opencontainers.image.vendor": "Offchain Labs (Chainguard rebuild)"
+        },
+        "User": "65532"
+      }
+    },
+    "Layers": [
+      {
+        "Size": 40012288,
+        "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+      }
+    ]
+  },
+  "Results": [
+    {
+      "Target": "ghcr.io/injectedfusion/nitro:chainguard-aarch64 (wolfi 20230201)",
+      "Class": "os-pkgs",
+      "Type": "wolfi",
+      "Packages": [
+        {
+          "ID": "ca-certificates-bundle@20251003-r0",
+          "Name": "ca-certificates-bundle",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/ca-certificates-bundle@20251003-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "8a226ce6987dbe75"
+          },
+          "Version": "20251003-r0",
+          "Arch": "aarch64",
+          "SrcName": "ca-certificates",
+          "SrcVersion": "20251003-r0",
+          "Licenses": [
+            "MPL-2.0",
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:837a5ef90606e084ad8696736e7a257ffcc83e6d",
+          "InstalledFiles": [
+            "etc/pki/tls/certs/ca-bundle.crt",
+            "etc/ssl/cert.pem",
+            "etc/ssl/certs/ca-bundle.crt",
+            "etc/ssl/certs/ca-certificates.crt",
+            "var/lib/db/sbom/ca-certificates-bundle-20251003-r0.spdx.json"
+          ]
+        },
+        {
+          "ID": "glibc@2.42-r4",
+          "Name": "glibc",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/glibc@2.42-r4?arch=aarch64\u0026distro=20230201",
+            "UID": "54e8f0563b79859f"
+          },
+          "Version": "2.42-r4",
+          "Arch": "aarch64",
+          "SrcName": "glibc",
+          "SrcVersion": "2.42-r4",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc-locale-posix@2.42-r4",
+            "ld-linux@2.42-r4",
+            "libgcc@15.2.0-r6",
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:a14834f7c139c3a701c959855cb47a5faed0f1f0",
+          "InstalledFiles": [
+            "etc/rpc",
+            "etc/apk/commit_hooks.d/ldconfig-commit.sh",
+            "usr/bin/ld.so",
+            "usr/bin/ldconfig",
+            "usr/lib/libBrokenLocale.so.1",
+            "usr/lib/libanl.so.1",
+            "usr/lib/libc.so.6",
+            "usr/lib/libc_malloc_debug.so.0",
+            "usr/lib/libdl.so.2",
+            "usr/lib/libm.so.6",
+            "usr/lib/libmemusage.so",
+            "usr/lib/libmvec.so.1",
+            "usr/lib/libnsl.so.1",
+            "usr/lib/libnss_compat.so.2",
+            "usr/lib/libnss_dns.so.2",
+            "usr/lib/libnss_files.so.2",
+            "usr/lib/libpthread.so.0",
+            "usr/lib/libresolv.so.2",
+            "usr/lib/librt.so.1",
+            "usr/lib/libthread_db.so.1",
+            "usr/lib/libutil.so.1",
+            "var/lib/db/sbom/glibc-2.42-r4.spdx.json"
+          ]
+        },
+        {
+          "ID": "glibc-locale-posix@2.42-r4",
+          "Name": "glibc-locale-posix",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/glibc-locale-posix@2.42-r4?arch=aarch64\u0026distro=20230201",
+            "UID": "20f602dfe28d84c5"
+          },
+          "Version": "2.42-r4",
+          "Arch": "aarch64",
+          "SrcName": "glibc",
+          "SrcVersion": "2.42-r4",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:4b45a25765b1433e3c87c078af83de1a37b175b9",
+          "InstalledFiles": [
+            "usr/lib/locale/C.utf8/LC_ADDRESS",
+            "usr/lib/locale/C.utf8/LC_COLLATE",
+            "usr/lib/locale/C.utf8/LC_CTYPE",
+            "usr/lib/locale/C.utf8/LC_IDENTIFICATION",
+            "usr/lib/locale/C.utf8/LC_MEASUREMENT",
+            "usr/lib/locale/C.utf8/LC_MONETARY",
+            "usr/lib/locale/C.utf8/LC_NAME",
+            "usr/lib/locale/C.utf8/LC_NUMERIC",
+            "usr/lib/locale/C.utf8/LC_PAPER",
+            "usr/lib/locale/C.utf8/LC_TELEPHONE",
+            "usr/lib/locale/C.utf8/LC_TIME",
+            "usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES",
+            "var/lib/db/sbom/glibc-locale-posix-2.42-r4.spdx.json"
+          ]
+        },
+        {
+          "ID": "ld-linux@2.42-r4",
+          "Name": "ld-linux",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/ld-linux@2.42-r4?arch=aarch64\u0026distro=20230201",
+            "UID": "2a38265eae70fd6f"
+          },
+          "Version": "2.42-r4",
+          "Arch": "aarch64",
+          "SrcName": "glibc",
+          "SrcVersion": "2.42-r4",
+          "Licenses": [
+            "LGPL-2.1-or-later"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc@2.42-r4",
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:81906a50c9042835cd97ebac89d349812043deaa",
+          "InstalledFiles": [
+            "etc/ld.so.conf",
+            "etc/ld.so.conf.d/libc.conf",
+            "usr/lib/ld-linux-aarch64.so.1",
+            "var/lib/db/sbom/ld-linux-2.42-r4.spdx.json"
+          ]
+        },
+        {
+          "ID": "libgcc@15.2.0-r6",
+          "Name": "libgcc",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libgcc@15.2.0-r6?arch=aarch64\u0026distro=20230201",
+            "UID": "f7463292b4f257b4"
+          },
+          "Version": "15.2.0-r6",
+          "Arch": "aarch64",
+          "SrcName": "gcc",
+          "SrcVersion": "15.2.0-r6",
+          "Licenses": [
+            "GPL-3.0-or-later WITH GCC-exception-3.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc@2.42-r4"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:7f1fcad33f6a6c0b7dce505fd0f395140ee12c25",
+          "InstalledFiles": [
+            "usr/lib/libgcc_s.so.1",
+            "var/lib/db/sbom/libgcc-15.2.0-r6.spdx.json"
+          ]
+        },
+        {
+          "ID": "libstdc++@15.2.0-r6",
+          "Name": "libstdc++",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/libstdc%2B%2B@15.2.0-r6?arch=aarch64\u0026distro=20230201",
+            "UID": "4a8d8e387afc5d10"
+          },
+          "Version": "15.2.0-r6",
+          "Arch": "aarch64",
+          "SrcName": "gcc",
+          "SrcVersion": "15.2.0-r6",
+          "Licenses": [
+            "GPL-3.0-or-later WITH GCC-exception-3.1"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "glibc@2.42-r4",
+            "ld-linux@2.42-r4",
+            "libgcc@15.2.0-r6"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:0e3ba248dc153c834eac2a758d4b5b94111da21c",
+          "InstalledFiles": [
+            "usr/lib/libstdc++.so.6",
+            "usr/lib/libstdc++.so.6.0.34",
+            "usr/lib/libstdc++.so.6.0.34-gdb.py",
+            "var/lib/db/sbom/libstdc++-15.2.0-r6.spdx.json"
+          ]
+        },
+        {
+          "ID": "nitro-node@3.7.6-r0",
+          "Name": "nitro-node",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/nitro-node@3.7.6-r0?arch=aarch64\u0026distro=20230201",
+            "UID": "f8fbb69db75b9f59"
+          },
+          "Version": "3.7.6-r0",
+          "Arch": "aarch64",
+          "SrcName": "nitro-node",
+          "SrcVersion": "3.7.6-r0",
+          "Licenses": [
+            "Apache-2.0"
+          ],
+          "Maintainer": "unknown",
+          "DependsOn": [
+            "ca-certificates-bundle@20251003-r0",
+            "glibc@2.42-r4",
+            "ld-linux@2.42-r4",
+            "libgcc@15.2.0-r6"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:4916203a7c1d6ee6c62785bf965e14cae19bedbc",
+          "InstalledFiles": [
+            "usr/local/bin/docker-entrypoint.sh",
+            "usr/local/bin/seq-coordinator-manager",
+            "var/lib/db/sbom/nitro-node-3.7.6-r0.spdx.json"
+          ]
+        },
+        {
+          "ID": "wolfi-baselayout@20230201-r24",
+          "Name": "wolfi-baselayout",
+          "Identifier": {
+            "PURL": "pkg:apk/wolfi/wolfi-baselayout@20230201-r24?arch=aarch64\u0026distro=20230201",
+            "UID": "13cdf8954aa2d729"
+          },
+          "Version": "20230201-r24",
+          "Arch": "aarch64",
+          "SrcName": "wolfi-baselayout",
+          "SrcVersion": "20230201-r24",
+          "Licenses": [
+            "MIT"
+          ],
+          "Maintainer": "wolfi",
+          "DependsOn": [
+            "ca-certificates-bundle@20251003-r0"
+          ],
+          "Layer": {
+            "DiffID": "sha256:ec9f488dea4a4b4d89ce7822c4b1868ae206bc65c8c5a74e22884b53523fe8ce"
+          },
+          "Digest": "sha1:1a985ff917628ba16e4d22edbe53ee391ff12252",
+          "InstalledFiles": [
+            "bin",
+            "lib",
+            "lib64",
+            "sbin",
+            "etc/group",
+            "etc/host.conf",
+            "etc/hosts",
+            "etc/mtab",
+            "etc/nsswitch.conf",
+            "etc/os-release",
+            "etc/passwd",
+            "etc/profile",
+            "etc/protocols",
+            "etc/services",
+            "etc/shadow",
+            "etc/shells",
+            "etc/profile.d/locale.sh",
+            "etc/secfixes.d/wolfi",
+            "usr/lib64",
+            "usr/sbin",
+            "usr/local/lib64",
+            "var/lib/db/sbom/wolfi-baselayout-20230201-r24.spdx.json",
+            "var/spool/mail",
+            "var/spool/cron/crontabs"
+          ]
+        }
+      ]
+    }
+  ]
+}

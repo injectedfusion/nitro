@@ -1,0 +1,101 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sbom-sha256:14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-11-11T22:28:22Z",
+    "creators": [
+      "Tool: apko (v0.30.26)",
+      "Organization: Chainguard, Inc"
+    ],
+    "licenseListVersion": "3.16"
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/apko/",
+  "documentDescribes": [
+    "SPDXRef-Package-sha256-14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a"
+  ],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-sha256-14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a",
+      "name": "sha256:14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a",
+      "versionInfo": "sha256:14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a",
+      "filesAnalyzed": false,
+      "description": "Multi-arch image index",
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Chainguard, Inc.",
+      "sourceInfo": "Generated at image build time by apko",
+      "primaryPackagePurpose": "CONTAINER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a"
+        }
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:oci/nitro-chainguard@sha256%3A14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a?mediaType=application%2Fvnd.oci.image.index.v1%2Bjson",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-sha256-9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53",
+      "name": "sha256:9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53",
+      "versionInfo": "sha256:9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53",
+      "filesAnalyzed": false,
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Chainguard, Inc.",
+      "primaryPackagePurpose": "CONTAINER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53"
+        }
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:oci/nitro-chainguard@sha256%3A9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53?arch=arm64\u0026mediaType=application%2Fvnd.oci.image.manifest.v1%2Bjson\u0026os=linux",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-https-C47C47github.comC47OffchainLabsC47nitro.gitC64adf531c3976e032692e223b4db5e098cf5be6d7e",
+      "name": "github.com/OffchainLabs/nitro.git",
+      "versionInfo": "adf531c3976e032692e223b4db5e098cf5be6d7e",
+      "filesAnalyzed": false,
+      "description": "Image configuration source",
+      "downloadLocation": "https://github.com/OffchainLabs/nitro.git@adf531c3976e032692e223b4db5e098cf5be6d7e",
+      "supplier": "Organization: Chainguard, Inc.",
+      "primaryPackagePurpose": "SOURCE",
+      "checksums": [
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "adf531c3976e032692e223b4db5e098cf5be6d7e"
+        }
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/OffchainLabs/nitro@adf531c3976e032692e223b4db5e098cf5be6d7e",
+          "referenceType": "purl"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Package-sha256-14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a",
+      "relationshipType": "VARIANT_OF",
+      "relatedSpdxElement": "SPDXRef-Package-sha256-9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-sha256-14f9787ba204049cb4f07fb8d7ded60544738ea88c60b70036f8ef82d36bf07a",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-https-C47C47github.comC47OffchainLabsC47nitro.gitC64adf531c3976e032692e223b4db5e098cf5be6d7e"
+    }
+  ]
+}

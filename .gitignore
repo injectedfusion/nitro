@@ -40,3 +40,8 @@ tmp/*
 .env
 go.work
 go.work.sum
+
+# Chainguard build artifacts
+melange.rsa
+*.tar
+packages/

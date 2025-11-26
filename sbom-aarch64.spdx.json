@@ -1,0 +1,442 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "sbom-sha256:3074a9fa84381bd6701834d8e97437fc73aa6c9415fb1375c4e0e72572bfafe9",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-11-11T22:28:22Z",
+    "creators": [
+      "Tool: apko (v0.30.26)",
+      "Organization: Chainguard, Inc"
+    ],
+    "licenseListVersion": "3.16"
+  },
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://spdx.org/spdxdocs/apko/",
+  "documentDescribes": [
+    "SPDXRef-Package-sha256-9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53"
+  ],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-sha256-9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53",
+      "name": "sha256:9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53",
+      "versionInfo": "sha256:9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53",
+      "filesAnalyzed": false,
+      "description": "apko container image",
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Wolfi",
+      "primaryPackagePurpose": "CONTAINER",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53"
+        }
+      ],
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:oci/nitro-chainguard@sha256%3A9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53?arch=arm64\u0026mediaType=application%2Fvnd.oci.image.manifest.v1%2Bjson\u0026os=linux",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-sha256-3074a9fa84381bd6701834d8e97437fc73aa6c9415fb1375c4e0e72572bfafe9",
+      "name": "sha256:3074a9fa84381bd6701834d8e97437fc73aa6c9415fb1375c4e0e72572bfafe9",
+      "versionInfo": "20230201",
+      "filesAnalyzed": false,
+      "description": "apko operating system layer",
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Wolfi",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:oci/nitro-chainguard@sha256%3A3074a9fa84381bd6701834d8e97437fc73aa6c9415fb1375c4e0e72572bfafe9?arch=arm64\u0026mediaType=application%2Fvnd.oci.image.layer.v1.tar%2Bgzip\u0026os=linux",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-OperatingSystem-wolfi",
+      "name": "wolfi",
+      "versionInfo": "20230201",
+      "filesAnalyzed": false,
+      "description": "Operating System",
+      "downloadLocation": "NOASSERTION",
+      "supplier": "Organization: Wolfi",
+      "primaryPackagePurpose": "OPERATING_SYSTEM"
+    },
+    {
+      "SPDXID": "SPDXRef-Package-wolfi-baselayout-20230201-r24",
+      "name": "wolfi-baselayout",
+      "versionInfo": "20230201-r24",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MIT",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/wolfi/wolfi-baselayout@20230201-r24?arch=aarch64\u0026distro=wolfi",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-wolfi-baselayout.yaml-5e4608aee947a07d2d0aced99d17a278298dce6b",
+      "name": "wolfi-baselayout.yaml",
+      "versionInfo": "5e4608aee947a07d2d0aced99d17a278298dce6b",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/wolfi-dev/os@5e4608aee947a07d2d0aced99d17a278298dce6b#wolfi-baselayout.yaml",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ca-certificates-bundle-20251003-r0",
+      "name": "ca-certificates-bundle",
+      "versionInfo": "20251003-r0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MPL-2.0 AND MIT",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/wolfi/ca-certificates-bundle@20251003-r0?arch=aarch64\u0026distro=wolfi",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ca-certificates.yaml-cb42a1b858858f34973b820ef8b1d548377884a1",
+      "name": "ca-certificates.yaml",
+      "versionInfo": "cb42a1b858858f34973b820ef8b1d548377884a1",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/wolfi-dev/os@cb42a1b858858f34973b820ef8b1d548377884a1#ca-certificates.yaml",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-gitlab.alpinelinux.org-alpine-ca-certificates-20251003-ee722aa868591f33d5a7585909e3a57129e37977-0",
+      "name": "ca-certificates",
+      "versionInfo": "20251003",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "MPL-2.0 AND MIT",
+      "downloadLocation": "https://gitlab.alpinelinux.org/alpine/ca-certificates/-/archive/ee722aa868591f33d5a7585909e3a57129e37977/ee722aa868591f33d5a7585909e3a57129e37977.tar.gz",
+      "originator": "Organization: Alpine",
+      "supplier": "Organization: Alpine",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:generic/ca-certificates@20251003?vcs_url=git%2Bhttps%3A%2F%2Fgitlab.alpinelinux.org%2Falpine%2Fca-certificates%40ee722aa868591f33d5a7585909e3a57129e37977",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-glibc-locale-posix-2.42-r4",
+      "name": "glibc-locale-posix",
+      "versionInfo": "2.42-r4",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/wolfi/glibc-locale-posix@2.42-r4?arch=aarch64\u0026distro=wolfi",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-glibc.yaml-70e9e1fa7bda0303e6b8ec9768cd5f74a58532f2",
+      "name": "glibc.yaml",
+      "versionInfo": "70e9e1fa7bda0303e6b8ec9768cd5f74a58532f2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/wolfi-dev/os@70e9e1fa7bda0303e6b8ec9768cd5f74a58532f2#glibc.yaml",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-gitlab.com-gnutools-glibc.git-glibc-2.42-d2097651cc57834dbfcaa102ddfacae0d86cfb66-0",
+      "name": "glibc",
+      "versionInfo": "glibc-2.42",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "downloadLocation": "https://gitlab.com/gnutools/glibc/-/archive/d2097651cc57834dbfcaa102ddfacae0d86cfb66/d2097651cc57834dbfcaa102ddfacae0d86cfb66.tar.gz",
+      "originator": "Organization: Gnutools",
+      "supplier": "Organization: Gnutools",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:gitlab/gnutools/glibc@glibc-2.42",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libgcc-15.2.0-r6",
+      "name": "libgcc",
+      "versionInfo": "15.2.0-r6",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/wolfi/libgcc@15.2.0-r6?arch=aarch64\u0026distro=wolfi",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-gcc.yaml-2cbc4de0ff99a03afa5ee19214d812335307dc18",
+      "name": "gcc.yaml",
+      "versionInfo": "2cbc4de0ff99a03afa5ee19214d812335307dc18",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/wolfi-dev/os@2cbc4de0ff99a03afa5ee19214d812335307dc18#gcc.yaml",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-gitlab.com-gnutools-gcc.git-releases-gcc-15.2.0-5115c7e447fc07457443df874bf57840e8316d5f-0",
+      "name": "gcc",
+      "versionInfo": "releases/gcc-15.2.0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "downloadLocation": "https://gitlab.com/gnutools/gcc/-/archive/5115c7e447fc07457443df874bf57840e8316d5f/5115c7e447fc07457443df874bf57840e8316d5f.tar.gz",
+      "originator": "Organization: Gnutools",
+      "supplier": "Organization: Gnutools",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:gitlab/gnutools/gcc@releases%2Fgcc-15.2.0",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-ld-linux-2.42-r4",
+      "name": "ld-linux",
+      "versionInfo": "2.42-r4",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/wolfi/ld-linux@2.42-r4?arch=aarch64\u0026distro=wolfi",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-glibc-2.42-r4",
+      "name": "glibc",
+      "versionInfo": "2.42-r4",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "LGPL-2.1-or-later",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/wolfi/glibc@2.42-r4?arch=aarch64\u0026distro=wolfi",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libstdcC43C43-15.2.0-r6",
+      "name": "libstdc++",
+      "versionInfo": "15.2.0-r6",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Wolfi",
+      "supplier": "Organization: Wolfi",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/wolfi/libstdc%2B%2B@15.2.0-r6?arch=aarch64\u0026distro=wolfi",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-nitro-node-3.7.6-r0",
+      "name": "nitro-node",
+      "versionInfo": "3.7.6-r0",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "Apache-2.0",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Unknown",
+      "supplier": "Organization: Unknown",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:apk/unknown/nitro-node@3.7.6-r0?arch=aarch64",
+          "referenceType": "purl"
+        }
+      ]
+    },
+    {
+      "SPDXID": "SPDXRef-Package-melange.yaml-adf531c3976e032692e223b4db5e098cf5be6d7e",
+      "name": "melange.yaml",
+      "versionInfo": "adf531c3976e032692e223b4db5e098cf5be6d7e",
+      "filesAnalyzed": false,
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: Unknown",
+      "supplier": "Organization: Unknown",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/https%3A/%2Funknown%2Funknown%2Funknown@adf531c3976e032692e223b4db5e098cf5be6d7e#melange.yaml",
+          "referenceType": "purl"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-Package-sha256-9077dc834146afc43e0610a7b4c0c4979649296af1300ee25725e920c84fde53",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-Package-sha256-3074a9fa84381bd6701834d8e97437fc73aa6c9415fb1375c4e0e72572bfafe9"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-wolfi-baselayout-20230201-r24",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-wolfi-baselayout.yaml-5e4608aee947a07d2d0aced99d17a278298dce6b"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ca-certificates-bundle-20251003-r0",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-ca-certificates.yaml-cb42a1b858858f34973b820ef8b1d548377884a1"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ca-certificates-bundle-20251003-r0",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-gitlab.alpinelinux.org-alpine-ca-certificates-20251003-ee722aa868591f33d5a7585909e3a57129e37977-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-glibc-locale-posix-2.42-r4",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-glibc.yaml-70e9e1fa7bda0303e6b8ec9768cd5f74a58532f2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-glibc-locale-posix-2.42-r4",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-gitlab.com-gnutools-glibc.git-glibc-2.42-d2097651cc57834dbfcaa102ddfacae0d86cfb66-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-libgcc-15.2.0-r6",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-gcc.yaml-2cbc4de0ff99a03afa5ee19214d812335307dc18"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-libgcc-15.2.0-r6",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-gitlab.com-gnutools-gcc.git-releases-gcc-15.2.0-5115c7e447fc07457443df874bf57840e8316d5f-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ld-linux-2.42-r4",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-glibc.yaml-70e9e1fa7bda0303e6b8ec9768cd5f74a58532f2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-ld-linux-2.42-r4",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-gitlab.com-gnutools-glibc.git-glibc-2.42-d2097651cc57834dbfcaa102ddfacae0d86cfb66-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-glibc-2.42-r4",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-glibc.yaml-70e9e1fa7bda0303e6b8ec9768cd5f74a58532f2"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-glibc-2.42-r4",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-gitlab.com-gnutools-glibc.git-glibc-2.42-d2097651cc57834dbfcaa102ddfacae0d86cfb66-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-libstdcC43C43-15.2.0-r6",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-gcc.yaml-2cbc4de0ff99a03afa5ee19214d812335307dc18"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-libstdcC43C43-15.2.0-r6",
+      "relationshipType": "GENERATED_FROM",
+      "relatedSpdxElement": "SPDXRef-Package-gitlab.com-gnutools-gcc.git-releases-gcc-15.2.0-5115c7e447fc07457443df874bf57840e8316d5f-0"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-nitro-node-3.7.6-r0",
+      "relationshipType": "DESCRIBED_BY",
+      "relatedSpdxElement": "SPDXRef-Package-melange.yaml-adf531c3976e032692e223b4db5e098cf5be6d7e"
+    }
+  ]
+}

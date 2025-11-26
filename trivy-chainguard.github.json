@@ -1,0 +1,96 @@
+{
+  "version": 0,
+  "detector": {
+    "name": "trivy",
+    "version": "0.67.2",
+    "url": "https://github.com/aquasecurity/trivy"
+  },
+  "metadata": {
+    "aquasecurity:trivy:RepoDigest": "ghcr.io/injectedfusion/nitro@sha256:28826d97e132cef7c13ab08a506d9025237a132b420c4fd233c0318def8665e2",
+    "aquasecurity:trivy:RepoTag": "ghcr.io/injectedfusion/nitro:chainguard-aarch64, ghcr.io/injectedfusion/nitro:chainguard-arm64"
+  },
+  "job": {
+    "correlator": "_"
+  },
+  "scanned": "2025-11-25T22:25:23+01:00",
+  "manifests": {
+    "ghcr.io/injectedfusion/nitro:chainguard-aarch64 (wolfi 20230201)": {
+      "name": "wolfi",
+      "resolved": {
+        "ca-certificates-bundle": {
+          "package_url": "pkg:apk/wolfi/ca-certificates-bundle@20251003-r0?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "scope": "runtime"
+        },
+        "glibc": {
+          "package_url": "pkg:apk/wolfi/glibc@2.42-r4?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "glibc-locale-posix@2.42-r4",
+            "ld-linux@2.42-r4",
+            "libgcc@15.2.0-r6",
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "scope": "runtime"
+        },
+        "glibc-locale-posix": {
+          "package_url": "pkg:apk/wolfi/glibc-locale-posix@2.42-r4?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "scope": "runtime"
+        },
+        "ld-linux": {
+          "package_url": "pkg:apk/wolfi/ld-linux@2.42-r4?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "glibc@2.42-r4",
+            "wolfi-baselayout@20230201-r24"
+          ],
+          "scope": "runtime"
+        },
+        "libgcc": {
+          "package_url": "pkg:apk/wolfi/libgcc@15.2.0-r6?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "glibc@2.42-r4"
+          ],
+          "scope": "runtime"
+        },
+        "libstdc++": {
+          "package_url": "pkg:apk/wolfi/libstdc%2B%2B@15.2.0-r6?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "glibc@2.42-r4",
+            "ld-linux@2.42-r4",
+            "libgcc@15.2.0-r6"
+          ],
+          "scope": "runtime"
+        },
+        "nitro-node": {
+          "package_url": "pkg:apk/wolfi/nitro-node@3.7.6-r0?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "ca-certificates-bundle@20251003-r0",
+            "glibc@2.42-r4",
+            "ld-linux@2.42-r4",
+            "libgcc@15.2.0-r6"
+          ],
+          "scope": "runtime"
+        },
+        "wolfi-baselayout": {
+          "package_url": "pkg:apk/wolfi/wolfi-baselayout@20230201-r24?arch=aarch64\u0026distro=20230201",
+          "relationship": "direct",
+          "dependencies": [
+            "ca-certificates-bundle@20251003-r0"
+          ],
+          "scope": "runtime"
+        }
+      }
+    }
+  }
+}

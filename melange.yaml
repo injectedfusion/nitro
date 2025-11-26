@@ -1,0 +1,421 @@
+package:
+  name: nitro-node
+  version: 3.7.6
+  epoch: 0
+  description: Arbitrum Nitro node - Layer 2 optimistic rollup for Ethereum
+  target-architecture:
+    - x86_64
+    - aarch64
+  copyright:
+    - license: Apache-2.0
+  dependencies:
+    runtime:
+      - ca-certificates-bundle
+      - glibc
+      - libgcc
+      - libstdc++
+
+environment:
+  contents:
+    repositories:
+      - https://packages.wolfi.dev/os
+    keyring:
+      - https://packages.wolfi.dev/os/wolfi-signing.rsa.pub
+    packages:
+      # Base build environment
+      - wolfi-baselayout
+      - ca-certificates-bundle
+      - busybox
+      - bash
+      - make
+      - git
+      - curl
+      - wget
+      # Go toolchain - latest from Chainguard
+      - go-1.25
+      # Rust toolchain - latest from Chainguard
+      - rust-1.91
+      - rustup
+      # C/C++ toolchain
+      - build-base
+      - cmake
+      - lld
+      # WASM tools
+      - wabt
+      # LLVM/Clang for prover (v15 to match upstream)
+      - llvm-15
+      - llvm-15-dev
+      - clang-15
+      # Additional deps
+      - zlib-dev
+      - libstdc++-dev
+      # Node.js for contract compilation
+      - nodejs
+      - npm
+      - yarn
+      # Python for some build scripts
+      - python3
+
+pipeline:
+  # Step 1: Verify submodules are present
+  - name: "Verify source"
+    runs: |
+      set -e
+      echo "=== Verifying Nitro source ==="
+
+      # Check critical submodules exist
+      if [ ! -d "go-ethereum" ] || [ ! -f "go-ethereum/go.mod" ]; then
+        echo "ERROR: go-ethereum submodule not initialized"
+        echo "Run: git submodule update --init --recursive"
+        exit 1
+      fi
+
+      if [ ! -d "contracts" ] || [ ! -f "contracts/package.json" ]; then
+        echo "ERROR: contracts submodule not initialized"
+        exit 1
+      fi
+
+      echo "Source verified OK"
+      ls -la
+
+  # Step 2: Build brotli library (required for CGO)
+  - name: "Build brotli"
+    runs: |
+      set -e
+      echo "=== Building brotli compression library ==="
+      ./scripts/build-brotli.sh -l -t $(pwd)/target/
+
+      # Verify brotli was built (static libs have -static suffix)
+      if [ ! -f "target/lib64/libbrotlienc-static.a" ] && [ ! -f "target/lib/libbrotlienc-static.a" ]; then
+        echo "ERROR: Brotli library not built"
+        echo "Contents of target/:"
+        find target/ -name "*.a" -o -name "*.so" 2>/dev/null || ls -laR target/
+        exit 1
+      fi
+
+      # Create marker for Makefile
+      mkdir -p .make
+      touch .make/cbrotli-lib
+      echo "Brotli built successfully"
+
+  # Step 3: Setup Rust with WASM targets and build Rust components
+  # NOTE: Everything must be in a single runs block because env vars don't persist between steps
+  - name: "Setup Rust and build Rust components"
+    runs: |
+      set -e
+      echo "=== Setting up Rust toolchain with WASM targets ==="
+
+      # Use /tmp for cargo/rustup homes to avoid HOME directory conflicts in sandbox
+      export CARGO_HOME=/tmp/cargo
+      export RUSTUP_HOME=/tmp/rustup
+      export PATH="$CARGO_HOME/bin:$PATH"
+      mkdir -p $CARGO_HOME $RUSTUP_HOME
+
+      # Initialize rustup and install stable toolchain
+      rustup-init -y --no-modify-path --default-toolchain stable
+
+      # Add required WASM targets
+      rustup target add wasm32-unknown-unknown wasm32-wasip1
+
+      # Install cbindgen for header generation
+      cargo install cbindgen --version 0.24.3
+
+      echo "Rust toolchain ready:"
+      rustc --version
+      rustup target list --installed
+
+      # === Build prover header (generates arbitrator.h for CGO) ===
+      echo "=== Building prover header ==="
+      mkdir -p target/include
+      cd arbitrator/stylus
+      cbindgen --config cbindgen.toml --crate stylus --output ../../target/include/arbitrator.h
+      cd ../..
+
+      if [ ! -f "target/include/arbitrator.h" ]; then
+        echo "ERROR: arbitrator.h not generated"
+        exit 1
+      fi
+      echo "Prover header generated"
+      head -20 target/include/arbitrator.h
+
+      # === Build forward_stub.wasm (required by prover) ===
+      echo "=== Building forward_stub.wasm ==="
+      mkdir -p target/machines/latest
+
+      # Build and run the forward tool to generate the WAT file
+      cargo run --manifest-path arbitrator/wasm-libraries/forward/Cargo.toml -- \
+        --path arbitrator/wasm-libraries/forward/forward_stub.wat --stub
+
+      # Convert WAT to WASM using wabt
+      wat2wasm arbitrator/wasm-libraries/forward/forward_stub.wat -o target/machines/latest/forward_stub.wasm
+
+      # Also build forward.wasm (non-stub version)
+      cargo run --manifest-path arbitrator/wasm-libraries/forward/Cargo.toml -- \
+        --path arbitrator/wasm-libraries/forward/forward.wat
+      wat2wasm arbitrator/wasm-libraries/forward/forward.wat -o target/machines/latest/forward.wasm
+
+      echo "Forward WASM files built:"
+      ls -la target/machines/latest/
+
+      # === Build stylus library (libstylus.a for CGO) ===
+      echo "=== Building stylus library ==="
+      cargo build --manifest-path arbitrator/Cargo.toml --release --lib -p stylus
+
+      mkdir -p target/lib
+      cp arbitrator/target/release/libstylus.a target/lib/
+
+      if [ ! -f "target/lib/libstylus.a" ]; then
+        echo "ERROR: libstylus.a not built"
+        exit 1
+      fi
+      echo "Stylus library built"
+      ls -la target/lib/
+
+  # Step 4: Build contracts and generate Go bindings (solgen)
+  - name: "Build contracts and generate solgen"
+    runs: |
+      set -e
+      echo "=== Installing Foundry ==="
+
+      # Install foundry directly to /tmp to avoid HOME directory issues
+      export FOUNDRY_DIR=/tmp/foundry
+      mkdir -p $FOUNDRY_DIR/bin
+      export PATH="$FOUNDRY_DIR/bin:$PATH"
+
+      # Detect architecture (foundry uses 'arm64' not 'aarch64' and 'amd64' not 'x86_64')
+      ARCH=$(uname -m)
+      if [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; then
+        FOUNDRY_ARCH="arm64"
+      else
+        FOUNDRY_ARCH="amd64"
+      fi
+
+      # Download foundry binaries directly (version 1.2.3 to match upstream Dockerfile)
+      FOUNDRY_VERSION="v1.2.3"
+      FOUNDRY_TARBALL="foundry_${FOUNDRY_VERSION}_linux_${FOUNDRY_ARCH}.tar.gz"
+      FOUNDRY_URL="https://github.com/foundry-rs/foundry/releases/download/${FOUNDRY_VERSION}/${FOUNDRY_TARBALL}"
+      echo "Downloading Foundry ${FOUNDRY_VERSION} for ${FOUNDRY_ARCH}..."
+      echo "URL: ${FOUNDRY_URL}"
+      wget -q "${FOUNDRY_URL}" -O /tmp/foundry.tar.gz
+      tar -xzf /tmp/foundry.tar.gz -C $FOUNDRY_DIR/bin
+
+      echo "Foundry installed:"
+      forge --version
+
+      echo "=== Installing contract dependencies ==="
+
+      # Install safe-smart-account dependencies
+      npm --prefix safe-smart-account install
+
+      # Install contracts dependencies
+      yarn --cwd contracts install
+
+      # Install contracts-legacy dependencies
+      yarn --cwd contracts-legacy install
+
+      # Fix symlinks in contracts-local/lib (symlinks don't work in sandbox)
+      # Always ensure forge-std exists as real directory
+      echo "Setting up contracts-local/lib/forge-std..."
+      rm -rf contracts-local/lib/forge-std 2>/dev/null || true
+      mkdir -p contracts-local/lib
+      cp -r contracts/lib/forge-std contracts-local/lib/forge-std
+      echo "forge-std copied to contracts-local/lib/"
+      ls -la contracts-local/lib/
+
+      # Install contracts-local dependencies (uses forge install)
+      make -C contracts-local install || forge install --root contracts-local --no-git || true
+
+      mkdir -p .make
+      touch .make/yarndeps
+
+      echo "=== Building Solidity contracts ==="
+
+      # Build safe-smart-account
+      npm --prefix safe-smart-account run build
+
+      # Build main contracts
+      yarn --cwd contracts build
+      yarn --cwd contracts build:forge:yul || true
+
+      # Build legacy contracts
+      yarn --cwd contracts-legacy build
+      yarn --cwd contracts-legacy build:forge:yul || true
+
+      # Build local contracts
+      make -C contracts-local build || (cd contracts-local && forge build)
+
+      touch .make/solidity
+
+      echo "=== Generating Go bindings (solgen) ==="
+      mkdir -p solgen/go/
+      go run solgen/gen.go
+
+      touch .make/solgen
+
+      # Verify solgen was generated
+      if [ ! -d "solgen/go" ] || [ -z "$(ls -A solgen/go/)" ]; then
+        echo "ERROR: solgen Go bindings not generated"
+        exit 1
+      fi
+
+      echo "Solgen generated:"
+      ls -la solgen/go/
+
+  # Step 5: Build Go binaries using Makefile
+  - name: "Build Go node components"
+    runs: |
+      set -e
+      echo "=== Building Go node components ==="
+
+      # Set environment
+      export CGO_ENABLED=1
+      export NITRO_BUILD_IGNORE_TIMESTAMPS=1
+      export GOFLAGS="-buildvcs=false"
+
+      # Set library paths for CGO
+      export CGO_CFLAGS="-I$(pwd)/target/include"
+      export CGO_LDFLAGS="-L$(pwd)/target/lib -L$(pwd)/target/lib64"
+
+      # Create output directory
+      mkdir -p target/bin
+
+      # Build each binary individually with error checking
+      echo "Building nitro..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/nitro ./cmd/nitro
+
+      echo "Building relay..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/relay ./cmd/relay
+
+      echo "Building nitro-val..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/nitro-val ./cmd/nitro-val
+
+      echo "Building daserver..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/daserver ./cmd/daserver
+
+      echo "Building daprovider..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/daprovider ./cmd/daprovider
+
+      echo "Building datool..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/datool ./cmd/datool
+
+      echo "Building dbconv..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/dbconv ./cmd/dbconv
+
+      echo "Building seq-coordinator-manager..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/seq-coordinator-manager ./cmd/seq-coordinator-manager
+
+      echo "Building genesis-generator..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/genesis-generator ./cmd/genesis-generator
+
+      echo "Building autonomous-auctioneer..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/autonomous-auctioneer ./cmd/autonomous-auctioneer
+
+      echo "Building bidder-client..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/bidder-client ./cmd/bidder-client
+
+      echo "Building el-proxy..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/el-proxy ./cmd/el-proxy
+
+      echo "Building blobtool..."
+      go build -ldflags="-extldflags '-ldl'" -o target/bin/blobtool ./cmd/blobtool
+
+      # Verify critical binaries
+      if [ ! -f "target/bin/nitro" ]; then
+        echo "ERROR: nitro binary not built"
+        exit 1
+      fi
+
+      echo "=== Built binaries ==="
+      ls -la target/bin/
+
+  # Step 6: Build Rust binaries (prover, jit)
+  - name: "Build Rust binaries"
+    runs: |
+      set -e
+      echo "=== Building Rust binaries ==="
+
+      # Source cargo environment (same /tmp paths as Step 3)
+      export CARGO_HOME=/tmp/cargo
+      export RUSTUP_HOME=/tmp/rustup
+      export PATH="$CARGO_HOME/bin:$PATH"
+
+      # Build prover binary
+      cargo build --manifest-path arbitrator/Cargo.toml --release --bin prover
+      cp arbitrator/target/release/prover target/bin/
+
+      # Build JIT binary
+      cargo build --manifest-path arbitrator/Cargo.toml --release -p jit
+      cp arbitrator/target/release/jit target/bin/
+
+      echo "Rust binaries built"
+      ls -la target/bin/prover target/bin/jit
+
+  # Step 7: Download WASM machine files (required for validation)
+  - name: "Download WASM machines"
+    runs: |
+      set -e
+      echo "=== Downloading WASM machine files ==="
+
+      # Copy existing forward_stub.wasm and forward.wasm from the build step
+      if [ -d "target/machines/latest" ]; then
+        rm -rf target/machines/latest
+        echo "Removed temporary latest directory"
+      fi
+
+      # Download consensus-v32 (currently active on-chain for Arbitrum One mainnet)
+      V32_ROOT="0x184884e1eb9fefdc158f6c8ac912bb183bf3cf83f0090317e0bc4ac5860baa39"
+      mkdir -p target/machines/${V32_ROOT}
+      cd target/machines/${V32_ROOT}
+      echo "${V32_ROOT}" > module-root.txt
+      wget -q "https://github.com/OffchainLabs/nitro/releases/download/consensus-v32/machine.wavm.br"
+      wget -q "https://github.com/OffchainLabs/nitro/releases/download/consensus-v32/replay.wasm" || true
+      echo "Downloaded consensus-v32"
+      cd ../../..
+
+      # Download consensus-v50 (latest)
+      V50_ROOT="0x2c54f6e9e378ba320ed9c713a1d9f067a572b1437e4f1c40b1a915d3066c04f2"
+      mkdir -p target/machines/${V50_ROOT}
+      cd target/machines/${V50_ROOT}
+      echo "${V50_ROOT}" > module-root.txt
+      wget -q "https://github.com/OffchainLabs/nitro/releases/download/consensus-v50/machine.wavm.br"
+      wget -q "https://github.com/OffchainLabs/nitro/releases/download/consensus-v50/replay.wasm" || true
+      echo "Downloaded consensus-v50"
+      cd ..
+
+      # Create latest symlink pointing to v50
+      ln -sfn "${V50_ROOT}" latest
+
+      echo "WASM machines downloaded:"
+      ls -la
+
+  # Step 8: Package binaries
+  - name: "Package binaries"
+    runs: |
+      set -e
+      echo "=== Packaging binaries ==="
+
+      # Create directory structure
+      mkdir -p ${{targets.destdir}}/usr/local/bin
+      mkdir -p ${{targets.destdir}}/home/user/target/machines
+      mkdir -p ${{targets.destdir}}/home/user/l1keystore
+      mkdir -p ${{targets.destdir}}/home/user/.arbitrum/local/nitro
+
+      # Copy WASM machines
+      cp -r target/machines/* ${{targets.destdir}}/home/user/target/machines/
+      chmod -R 555 ${{targets.destdir}}/home/user/target/machines/
+
+      # Copy all binaries (matching Dockerfile nitro-node target)
+      for bin in nitro relay nitro-val daserver daprovider datool dbconv seq-coordinator-manager genesis-generator autonomous-auctioneer bidder-client el-proxy blobtool prover jit; do
+        if [ -f "target/bin/$bin" ]; then
+          cp "target/bin/$bin" "${{targets.destdir}}/usr/local/bin/"
+          chmod +x "${{targets.destdir}}/usr/local/bin/$bin"
+          echo "Copied $bin ($(ls -lh target/bin/$bin | awk '{print $5}'))"
+        else
+          echo "WARNING: $bin not found"
+        fi
+      done
+
+      echo "=== Package contents ==="
+      ls -la ${{targets.destdir}}/usr/local/bin/
+
+  - uses: strip
